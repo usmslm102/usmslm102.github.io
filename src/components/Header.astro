@@ -1,18 +1,23 @@
 ---
-import { Search, Sun, Moon, Menu, X } from '@lucide/astro';
+import { ArrowUpRight, Search, Sun, Moon, Menu, X } from '@lucide/astro';
 import { SITE_TITLE } from '../consts';
 import CommandPalette from './CommandPalette.astro';
 const links = [['/', 'Home'], ['/work', 'Work'], ['/blog', 'Blog'], ['/uses', 'Uses'], ['/about', 'About'], ['/r', 'Resume'], ['/contact', 'Contact']];
 const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+const home = pathname === '/';
 ---
 <a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header">
+<header class:list={["site-header", { home }]}>
   <nav class="container nav-container" aria-label="Primary navigation">
-    <a class="brand" href="/" aria-label={`${SITE_TITLE}, home`}>{SITE_TITLE}<span aria-hidden="true">*</span></a>
+    <a class="brand" href="/" aria-label={`${SITE_TITLE}, home`}><img src="/invader.svg" width="44" height="32" alt="" />{!home && SITE_TITLE}</a>
     <div class="nav-links" id="navigation-links">
-      {links.map(([href, label]) => <a href={href} aria-current={pathname === href || href === '/blog' && pathname.startsWith('/blog/') ? 'page' : undefined}>{label}</a>)}
+      {(home ? [["/work","Work"],["/about","About"],["/blog","Writing"],["/uses","Uses"],["/r","Résumé"]] : links).map(([href, label]) => <a href={href} aria-current={pathname === href || href === '/blog' && pathname.startsWith('/blog/') ? 'page' : undefined}>{label}</a>)}
     </div>
     <div class="nav-tools">
+      {home && <>
+        <button class="audio" id="audio" aria-pressed="false" aria-label="Ambient sound"><span aria-hidden="true">{[6,14,21,11,17,7].map((n,i)=><i style={`height:${n}px;animation-delay:-${i*.23}s`}/>)}</span><span class="sound-label">Sound off</span></button>
+        <a class="talk" href="/contact">Let’s talk <ArrowUpRight size={17}/></a>
+      </>}
       <button class="search-trigger" data-open-cmd aria-label="Search pages and articles (⌘ K)"><Search class="icon search-icon" aria-hidden="true" /><span>Search</span><kbd>⌘ K</kbd></button>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme"><Sun class="icon theme-sun" aria-hidden="true" /><Moon class="icon theme-moon" aria-hidden="true" /></button>
       <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navigation-links"><span class="menu-label">Menu</span><Menu class="icon menu-open-icon" aria-hidden="true" /><X class="icon menu-close-icon" aria-hidden="true" /></button>
@@ -27,7 +32,7 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
   const updateTheme = () => {
     const dark = root.dataset.theme === 'dark';
     themeButton?.setAttribute('aria-label', `Switch to ${dark ? 'light' : 'dark'} theme`);
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#15171e' : '#f7f8fa');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark || document.querySelector('.site-header.home') ? '#101311' : '#fff8ee');
     window.dispatchEvent(new Event('theme-change'));
   };
   themeButton?.addEventListener('click', () => {
@@ -86,4 +91,36 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
   @media (max-width: 640px) { .brand { font-size: 1.15rem; } .nav-container { gap: .5rem; } .nav-tools { gap: .4rem; } .menu-label { display: none; } }
   @media (scripting: none) { .nav-links { display: flex; flex-wrap: wrap; } .nav-tools { display: none; } }
+</style>
+
+<style>
+  .brand img { width: 33px; align-self:center; transition: transform .25s; }
+  .brand:hover img { transform:translateY(-4px) rotate(-10deg) }
+  .site-header.home { position:absolute; inset:0 0 auto; background:none; border:none; color:#fff9ef; }
+  .home .nav-container { width:88%; max-width:1660px; min-height:110px; }
+  .home .brand img { width:44px; }
+  .home .nav-links { gap:clamp(20px,2.8vw,50px); }
+  .home .nav-links a { color:inherit; font-size:15px; font-weight:500; }
+  .home .nav-links a::after { background:#ff993e; }
+  .home :is(.theme-toggle,.search-trigger) { display:none; }
+  .home .nav-tools { gap:2vw; }
+  .talk,.audio,.audio span:first-child { display:flex; align-items:center; }
+  .talk,.audio { gap:12px; font-size:14px; font-weight:500; }
+  .talk { border:1px solid #ffffff88; padding:10px 19px; border-radius:40px; }
+  .talk:hover { color:#141611; background:#fff9ef; }
+  .audio { background:none; border:none; padding:0; min-height:44px; }
+  .audio span:first-child { gap:2px; }
+  .audio i { width:2px; background:#ffa34c; }
+  .audio[aria-pressed=true] i { animation:beat .55s ease-in-out infinite alternate; }
+  @keyframes beat { to { transform:scaleY(.25) } }
+  @media(min-width:901px){.home .nav-links { position:absolute; left:47%; transform:translateX(-50%); }}
+  @media(max-width:1100px){.sound-label {display:none} }
+  @media(max-width:900px){
+    .home .nav-container {min-height:78px}
+    .site-header:not(.home) .brand img {display:none}
+    .home .nav-links.is-open {position:absolute; top:100%; background:#1b201b; padding:20px 6%; left:0; gap:6px; }
+    .home .nav-tools {gap:14px}
+    .home .brand img {width:36px}
+    .talk {padding:8px 14px}
+  }
 </style>

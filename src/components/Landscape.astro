@@ -1,0 +1,64 @@
+---
+import {ArrowDown, ChevronLeft, ChevronRight, Mouse, Pause, Play} from '@lucide/astro';
+---
+<section class="world" aria-labelledby="name">
+  <canvas aria-hidden="true"></canvas>
+  <div class="intro">
+    <h1 id="name">Usama<br/>Ansari<span>.</span></h1>
+    <p class="role">Senior Software Engineer at <strong><i></i>Microsoft</strong></p>
+    <p class="bio">I build distributed systems, AI platforms,<br/> and open-source tools.</p>
+    <div class="actions">
+      <a class="work" href="#projects">View my work <ArrowDown size={19}/></a>
+      <a aria-label="GitHub" href="https://github.com/usmslm102"><svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-3.79 23.38c.6.11.82-.26.82-.58v-2.24c-3.34.73-4.04-1.41-4.04-1.41-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49.99.11-.78.42-1.31.76-1.61-2.66-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.29-1.55 3.3-1.23 3.3-1.23.66 1.66.25 2.88.12 3.18a4.64 4.64 0 0 1 1.24 3.22c0 4.61-2.81 5.62-5.49 5.92.43.37.82 1.1.82 2.22v3.31c0 .32.22.7.83.58A12 12 0 0 0 12 0"/></svg></a>
+      <a aria-label="LinkedIn" href="https://www.linkedin.com/in/usamaansari/"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M2 0h20q2 0 2 2v20q0 2-2 2H2q-2 0-2-2V2Q0 0 2 0M3.5 9h3.6v11.5H3.5zM5.3 3a2.1 2.1 0 1 0 .01 4.2A2.1 2.1 0 0 0 5.3 3M10 9v11.5h3.5v-6.2c0-3.1 4-3.5 4 0v6.2H21v-7c0-5.4-5-5.8-7.5-3V9z"/></svg></a>
+    </div>
+  </div>
+  <button class="traveler" aria-label="Make the explorer jump"></button>
+  <div class="dock">
+    <a href="#projects"><Mouse size={20}/> Scroll to explore</a>
+    <div class="controls">
+      <button aria-label="Previous scene"><ChevronLeft size={19}/></button>
+      <span aria-live="polite">Sunset Ridge</span>
+      <button aria-label="Next scene"><ChevronRight size={19}/></button>
+      <button class="motion" aria-label="Pause animation"><Pause size={15}/><Play size={15}/></button>
+    </div>
+  </div>
+</section>
+<script>import '../scripts/landscape';</script>
+<style>
+.world { height:100svh; min-height:680px; position:relative; isolation:isolate; overflow:hidden; display:grid; align-items:center; background:var(--surface); }
+canvas { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; z-index:-1; }
+.intro {width:max-content; margin-left:max(8%, (100% - 1540px)/2); margin-top:28px;}
+h1 {font:700 clamp(90px,min(10.3vw,16.5vh),194px)/.86 var(--font-body); letter-spacing:-.055em; margin-left:-.05em;}
+h1 span {display:inline-block; background:#ff9535; width:.127em; height:.127em; color:transparent; overflow:hidden; margin-left:.078em;}
+.role {font-size:clamp(18px,1.55vw,27px); letter-spacing:-.035em; margin:clamp(24px,4vh,48px) 0 9px; font-weight:500;}
+strong {font-weight:600;white-space:nowrap;}
+i {display:inline-block; width:.4em;height:.4em; margin:0 .65em .47em .18em; background:#f55431;box-shadow:.46em 0 #82c738,0 .46em #15adf2,.46em .46em #ffbc00;}
+.bio {font-size:clamp(16px,1.3vw,22px);color:#e4e1d6;line-height:1.55;}
+.actions,.actions a,.dock,.dock a,.controls,.controls button {display:flex; align-items:center;}
+.actions {margin-top:clamp(24px,4vh,46px); gap:24px;}
+.actions a {min-height:44px;transition:transform .25s,color .25s;}
+.actions a:hover { transform:translateY(-4px);color:#ffa34c;}
+.actions .work {background:#ff993e; color:#19160e; border-radius:40px; padding:15px 24px; gap:20px;font-weight:600; font-size:15px; margin-right:9px;}
+.actions .work:hover {color:#19160e; background:#ffb96a;}
+.dock {position:absolute; bottom:4.5%;left:6%;right:6%;justify-content:space-between;font:13px var(--font-mono);color:#f8f3e6;}
+.dock a {gap:12px;}
+.controls {gap:15px;}
+.controls span {text-align:center; min-width:13ch;}
+.controls button {background:#191e1777;border:1px solid #fff6; border-radius:50%; width:39px; height:39px;justify-content:center;}
+.controls button:hover {background:#ffffff33;}
+.motion :global(svg:last-child),.motion[data-paused] :global(svg:first-child){display:none;}
+.motion[data-paused] :global(svg:last-child){display:block;}
+.traveler {position:absolute;background:transparent;border:0;transform:translate(-50%,-100%);}
+@media(max-width:760px), (max-aspect-ratio: 4/5){
+  .world {align-items:start;min-height:730px;}
+  .intro {margin: max(95px,12svh) 0 0 6%;}
+  h1 {font-size:clamp(68px,min(20vw,10.6svh),110px);}
+  .role {font-size:clamp(14px,4vw,21px);margin:20px 0 6px;}
+  .bio {font-size:clamp(14px,3.6vw,18px);}
+  .actions {gap:18px;margin-top:18px;}
+  .actions .work {font-size:14px;padding:11px 18px;margin:0;}
+  .dock a {display:none;}
+  .dock {justify-content:center;bottom:3%;}
+}
+</style>
