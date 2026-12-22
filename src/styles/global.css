@@ -1,18 +1,22 @@
 @font-face { font-family: 'Bricolage'; src: url('/fonts/bricolage-latin.woff2') format('woff2'); font-weight: 400 800; font-display: swap; }
 @font-face { font-family: 'Geist'; src: url('/fonts/geist-latin.woff2') format('woff2'); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: 'Geist Mono'; src: url('/fonts/geist-mono-latin.woff2') format('woff2'); font-weight: 400 500; font-display: swap; }
 :root {
   color-scheme: light;
   --surface:#fff8ee; --surface-alt:#f7e8de; --surface-card:#fffdf9;
   --text:#211e18; --text-body:#524c40; --text-muted:#696356;
-  --border:#e6d6d0; --accent:#b84021; --accent-hover:#942909; --accent-soft:#ffdeca;  --surface-elevated:#fffdf9; --surface-sunken:#f0e6e1; --border-light:#f0e6e1; --border-dark:#a99794; --on-accent:#fff;
+  --border:#e6d6d0; --accent:#b84021; --accent-hover:#942909; --accent-soft:#ffdeca; --surface-elevated:#fffdf9; --surface-sunken:#f0e6e1; --border-light:#f0e6e1; --border-dark:#a99794; --on-accent:#fff;
   --font-display: 'Bricolage', Arial, sans-serif; --font-body: 'Geist', 'Helvetica Neue', sans-serif;
-  --font-ui: var(--font-body); --font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace; --font-code: var(--font-mono);
+  --font-ui: var(--font-body); --font-mono: 'Geist Mono', ui-monospace, Menlo, Consolas, monospace; --font-code: var(--font-mono);
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --space-sm: .75rem; --space-md: 1.5rem; --space-lg: 3rem; --space-section: clamp(5rem, 10vw, 9rem); --radius: 12px;
+  /* Resolved here, so it stays the page colour inside .night. */
+  --page: var(--surface);
   /* Layers: content 0, sticky controls 5, header 10; dialogs use the top layer. */
   --layer-sticky: 5; --layer-header: 10;
 }
-:root[data-theme=dark], :root:has(.site-header.home) {
+/* .night stays dark in either theme: the homepage, the 404 page and the footer. */
+:root[data-theme=dark], .night {
   color-scheme:dark;
   --surface:#101311; --surface-card:#1a1e1a; --surface-alt:#20251e;
   --surface-sunken:#101311; --surface-elevated:#282d25;
@@ -25,12 +29,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 7rem; }
 body { margin: 0; font-family: var(--font-body); color: var(--text); background: var(--surface); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
 body:has(dialog[open]) { overflow: hidden; }
 ::selection { background: var(--accent); color: var(--on-accent); }
-h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; font-weight: 600; letter-spacing: -.045em; text-wrap: balance; }
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.08; font-weight: 600; letter-spacing: -.035em; text-wrap: balance; }
 h1, h2, h3, h4, p { margin: 0; }
 h2 { font-size: clamp(2.4rem, 5vw, 4.5rem); }
 h3 { font-size: clamp(1.6rem, 2.7vw, 2.5rem); }
 a { color: inherit; text-decoration: none; text-underline-offset: .2em; }
 button, input, select, textarea { font: inherit; }
+code, kbd, pre, samp { font-family: var(--font-code); }
 button, summary { cursor: pointer; }
 button { color: inherit; touch-action: manipulation; }
 button, a, input, summary { -webkit-tap-highlight-color: transparent; }
@@ -58,7 +63,8 @@ main:focus { outline: none; }
 .button.secondary:hover { background: var(--surface-alt); }
 .button-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem; }
 .page-intro { padding-block: clamp(4rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem); }
-.page-title { font-size: clamp(3.4rem, 8.2vw, 8rem); line-height: .99; max-width: 15ch; font-weight: 600; }
+/* Bricolage tightens itself through its optical-size axis, so the largest type needs less tracking. */
+.page-title { font-size: clamp(3.4rem, 8.2vw, 8rem); line-height: .99; max-width: 15ch; font-weight: 600; letter-spacing: -.025em; }
 .page-lead { color: var(--text-body); font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 52ch; margin-top: 2rem; }
 .page-intro .button-row { margin-top: 2rem; }
 .line-reveal { display: block; overflow: clip; padding-block: .08em; margin-block: -.08em; }
@@ -83,6 +89,7 @@ input[type='search'] { appearance: none; }
 .prose ul, .prose ol { padding-left: 1.5rem; }
 .prose li + li { margin-top: .5rem; }
 .prose img { border-radius: var(--radius); border: 1px solid var(--border); margin-inline: auto; }
+.prose li img { margin-block: 1rem 1.5rem; }
 .prose blockquote { margin-inline: 0; padding: 1.5rem 2rem; background: var(--surface-alt); border-radius: var(--radius); color: var(--text); }
 .prose pre { border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; overflow-x: auto; font-size: .85rem; line-height: 1.8; }
 .prose :not(pre) > code { background: var(--surface-alt); color: var(--text); padding: .18em .35em; border-radius: 4px; font-size: .88em; }
@@ -119,5 +126,5 @@ input[type='search'] { appearance: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 
-:root:has(.site-header.home) { scroll-padding-top:0; }
+:root.night { scroll-padding-top:0; }
 .eyebrow, .writing-date, .practice-index {font-family:var(--font-mono);color:var(--accent)}

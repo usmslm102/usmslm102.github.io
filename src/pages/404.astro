@@ -1,0 +1,25 @@
+---
+import { Search } from '@lucide/astro';
+import Page from '../layouts/Page.astro';
+import NightScene from '../components/NightScene.astro';
+---
+<Page night noindex title="Page not found | Usama Ansari" description="There is nothing at this address. Find your way back to Usama Ansari's work, writing, and projects.">
+  <section class="lost">
+    <NightScene loading="eager" />
+    <div class="container">
+      <span class="eyebrow" data-enter>404 / Page not found</span>
+      <h1 class="page-title"><span class="line-reveal"><span>The trail</span></span> <span class="line-reveal accent"><span style="--order: 1">ends here.</span></span></h1>
+      <p class="page-lead" data-enter style="--order: 2">There’s nothing at this address. The page may have moved, or the link may be wrong.</p>
+      <div class="button-row" data-enter style="--order: 3"><a class="button" href="/">Back to the start</a><button class="button secondary" type="button" data-open-cmd>Search the site <Search class="icon" aria-hidden="true" /></button></div>
+    </div>
+  </section>
+</Page>
+<style>
+  .lost { position: relative; isolation: isolate; display: grid; align-items: center; min-height: max(600px, 100svh - 200px); padding-block: 4rem; overflow: hidden; }
+  /* Dims the stars behind the text. */
+  .lost::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #101311e6, #10131100 42%); }
+  .page-lead { max-width: 36ch; }
+  .button-row { margin-top: 2rem; }
+  .button.secondary { background: #10131199; }
+  @media (max-width: 760px) { .lost { align-items: start; min-height: max(700px, 100svh - 72px); } .lost::after { background: linear-gradient(#101311e6 30%, #10131100 55%); } }
+</style>

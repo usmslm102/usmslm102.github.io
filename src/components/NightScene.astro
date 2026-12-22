@@ -1,0 +1,13 @@
+---
+// A still of the homepage's Moonlit Lake that fills its (positioned) parent. `pnpm art` renders it.
+import wide from '../assets/scenes/night.png';
+import small from '../assets/scenes/night-small.png';
+interface Props { loading?: 'lazy' | 'eager' }
+const { loading = 'lazy' } = Astro.props;
+---
+<picture><source media="(max-width: 760px)" srcset={small.src} width={small.width} height={small.height} /><img src={wide.src} width={wide.width} height={wide.height} alt="" loading={loading} decoding="async" /></picture>
+<style>
+  picture { position: absolute; inset: 0; z-index: -1; }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: 78% 100%; image-rendering: pixelated; }
+  @media (max-width: 760px) { img { object-position: 66% 100%; } }
+</style>

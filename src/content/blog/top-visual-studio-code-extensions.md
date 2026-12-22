@@ -1,114 +1,95 @@
 ---
 title: "My Favorite Visual Studio Code Extensions"
-description: "My Favorite Visual Studio Code Extensions"
+description: "The extensions and themes I reached for most in 2019, from Settings Sync and Git History to VS Live Share."
 pubDate: "2019-12-09"
+category: "VS Code"
 ---
 
->Visual Studio Code is an **open source** cross-platform code editor developed by Microsoft which runs on Windows, Mac, and Linux.
+> Visual Studio Code is an **open source** cross-platform code editor developed by Microsoft which runs on Windows, Mac, and Linux.
 
-###### Top Features:
+## Top features
+
 1. Cross-platform runs everywhere
 2. Free and Open Source
 3. Very Lightweight (Believe me it's fast ⚡)
 4. Supports many languages (JavaScript, TypeScript, C#, Go ....)
 5. Built-in intellisense and code debugging
 6. Built-in Git Support ❤
-7. Highly customization (thousands of great extensions)
+7. Highly customizable (thousands of great extensions)
 
-###### Where to get?
-You can download VS code from **https://code.visualstudio.com/**
-The source code is hosted on **[GitHub](https://github.com/Microsoft/vscode)**
+## Where to get it
 
-VS code has thousands of great extensions built by communities and individual developers. You can explore all extensions at **[Visual Studio Marketplace](https://marketplace.visualstudio.com/vscode)**
+You can download VS code from [code.visualstudio.com](https://code.visualstudio.com/). The source code is hosted on [GitHub](https://github.com/Microsoft/vscode).
 
-##### Below are my favorite extensions:
+VS code has thousands of great extensions built by communities and individual developers. You can explore all extensions at [Visual Studio Marketplace](https://marketplace.visualstudio.com/vscode).
 
->**[Settings Sync](https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync)**
+## My favorite extensions
 
-![Settings Sync](https://i.imgur.com/jeuti8s.png)
+### [Settings Sync](https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync)
+
+![Settings Sync by Shan Khan in the VS Code Marketplace](./images/vscode-extensions/settings-sync.webp)
 
 This extension will come to your rescue if you use multiple computers or just switching from one machine to another. It syncs your settings, extensions, key bindings and snippets across VS code installations by using [gist](https://gist.github.com/).
- **[Settings Sync](https://marketplace.visualstudio.com/items?itemName=Shan.code-settings-sync)**
-<hr/>
 
->**[Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory)**
+### [Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory)
 
-![](https://imgur.com/lY1ZMJR.png)
-![](https://raw.githubusercontent.com/DonJayamanne/gitHistoryVSCode/master/images/fileHistoryCommand.gif)
+![Git History by Don Jayamanne in the VS Code Marketplace](./images/vscode-extensions/git-history.webp)
 
 If you use git this should be your go to extension. Although VS code has built-in Git support but this extension just take it to the next level.
-**[Git History](https://marketplace.visualstudio.com/items?itemName=donjayamanne.githistory)**
 
-**Similar extension:**
+**Similar extension:** [GitLens — Git supercharged](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
 
-[GitLens — Git supercharged ](https://marketplace.visualstudio.com/items?itemName=eamodio.gitlens)
-<hr/>
+### [Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)
 
->**[Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)**
+![Auto Rename Tag by Jun Han in the VS Code Marketplace](./images/vscode-extensions/auto-rename-tag.webp)
 
-![](https://i.imgur.com/TSYnNlN.png)
-![](https://github.com/formulahendry/vscode-auto-rename-tag/raw/master/images/usage.gif)
+<img src="https://github.com/formulahendry/vscode-auto-rename-tag/raw/master/images/usage.gif" alt="Editing an opening HTML tag while the closing tag updates to match" width="1440" height="938" loading="lazy" />
 
-This is a very simple extension but comes very handy if you write lot of HTML it just auto close your tags and makes your life easy.
-**[Auto Rename Tag](https://marketplace.visualstudio.com/items?itemName=formulahendry.auto-rename-tag)**
-<hr/>
+This is a very simple extension but comes very handy if you write lot of HTML. It just renames the matching tag for you and makes your life easy.
 
->**[Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)**
+### [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)
 
-![](https://i.imgur.com/olISArk.png)
-![](https://github.com/ritwickdey/vscode-live-server/raw/master/./images/Screenshot/vscode-live-server-animated-demo.gif)
+![Live Server by Ritwick Dey in the VS Code Marketplace](./images/vscode-extensions/live-server.webp)
+
+<img src="https://github.com/ritwickdey/vscode-live-server/raw/master/images/Screenshot/vscode-live-server-animated-demo.gif" alt="Starting Live Server from VS Code and watching the browser reload as the page is edited" width="896" height="480" loading="lazy" />
 
 It creates a local live server with auto refresh. comes very handy if you are developing/designing static sites or just doing some quick prototype.
-**[Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer)**
-<hr/>
 
->**[Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)**
+### [Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)
 
-![](https://i.imgur.com/Y7EtkFr.png)
-![](https://github.com/microsoft/vscode-docker/raw/master/images/generateFiles.gif)
+![Docker by Microsoft in the VS Code Marketplace](./images/vscode-extensions/docker.webp)
 
 If you are doing containerized application development with docker then this extension is extremely useful. This will help you to automate Dockerfile, docker-compose.yml, and .dockerignore file generation and deployments.
-**[Docker](https://marketplace.visualstudio.com/items?itemName=PeterJausovec.vscode-docker)**
-<hr/>
 
->**[C#](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp)**
+### [C#](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp)
 
-![](https://i.imgur.com/CiAWrgJ.png)
+![C# by Microsoft in the VS Code Marketplace](./images/vscode-extensions/csharp.webp)
 
 If you are .NET developer and working on .NET Core (cross-platform .NET implementation for websites, servers, and console apps on Windows, Linux, and macOS) then you can develop a .NET application on your choice of OS without installing Visual Studio.
 
 C# extension will ease your .Net Core development on VS Code and comes with editing support, including Syntax Highlighting, Debugging, IntelliSense, Go to Definition, Find All References, etc.
-**[C#](https://marketplace.visualstudio.com/items?itemName=ms-vscode.csharp)**
-<hr/>
 
->**[VS Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare)** 🔥
+### [VS Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare) 🔥
 
-![](https://i.imgur.com/Vw7zHSN.png)
+![VS Live Share by Microsoft in the VS Code Marketplace, marked as a preview](./images/vscode-extensions/live-share.webp)
 
->Note: Visual Studio Live Share is currently in preview. Features and user experience is not final.
+> Note: Visual Studio Live Share is currently in preview. Features and user experience is not final.
 
 If you ever co-authored any document either in google docs or Microsoft word then this extension will help you to co-edit and co-debug your application.
 This is really cool I would encourage you to give it a shot you will ❤ it. It even works with Visual Studio.
-**[VS Live Share](https://marketplace.visualstudio.com/items?itemName=MS-vsliveshare.vsliveshare)**
-<hr/>
-### Themes
+
+## Themes
 
 I told you VS code is highly customizable code editor and we have tons of Themes in VS code marketplace [Themes](https://marketplace.visualstudio.com/search?target=VSCode&category=Themes&sortBy=Downloads) section. Below are my two favorite themes.
 
->**[One Dark Pro](https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme)** 
+### [One Dark Pro](https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme)
 
-![](https://thepracticaldev.s3.amazonaws.com/i/tfgkm6elyedakmkj8ajn.png)
-![](https://camo.githubusercontent.com/48f39d862900e54913410490e566a9e761bc5ad5/68747470733a2f2f7773332e73696e61696d672e636e2f6c617267652f303036744e6252776779316676776b7236693139396a33316b7731366f7461742e6a7067)
+![One Dark Pro by binaryify in the VS Code Marketplace](./images/vscode-extensions/one-dark-pro.webp)
 
-**[One Dark Pro Theme Official](https://marketplace.visualstudio.com/items?itemName=zhuangtongfa.Material-theme)** 
-<hr/>
+### [Dracula Official](https://marketplace.visualstudio.com/items?itemName=dracula-theme.theme-dracula)
 
->**[Dracula Official](https://marketplace.visualstudio.com/items?itemName=dracula-theme.theme-dracula)**
+![Dracula Official in the VS Code Marketplace](./images/vscode-extensions/dracula.webp)
 
-![](https://i.imgur.com/VOU7ke1.png)
-![](https://i.imgur.com/zvFcjpq.png)
+![A JavaScript file open in VS Code with the Dracula theme](./images/vscode-extensions/dracula-editor.webp)
 
-**[Dracula Official](https://marketplace.visualstudio.com/items?itemName=dracula-theme.theme-dracula)**
-<hr/>
-
-Please feel free to mention your favorite extension or theme in comments ❤ 👇
+Which extension or theme would you add? [Let me know](/contact/) ❤

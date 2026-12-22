@@ -1,18 +1,32 @@
-# Browser regression checks
+# Scripts
 
-Build and start the static site:
+Both scripts work on the built site and use the Google Chrome installed on your machine. Set `CHROME_PATH` to use a different Chromium-based browser.
 
-```sh
-npm run build
-npm run preview -- --host 127.0.0.1
-```
-
-With Playwright available, run in another terminal:
+## Browser checks
 
 ```sh
-node scripts/smoke-test.cjs
+pnpm build && pnpm test
 ```
 
-The suite checks the main pages and all blog posts at 1440, 390, and 320 pixels, blog search and empty results, the interactive desk, motion controls, article navigation, clipboard actions, RSS, sitemap, and content without JavaScript. It also fails on browser exceptions and horizontal page overflow.
+Serves `dist/` the way GitHub Pages does and opens every page in the sitemap at 1440, 820, 390, and 320 pixels. The checks fail on:
 
-For an externally installed Playwright or Chrome, set `PLAYWRIGHT_PATH` and `CHROME_PATH`. Set `TEST_URL` to use a different preview URL. Screenshots are written to `/tmp/website-{home,uses,mobile}.png`.
+- text that is cut off or runs off the screen
+- links that are broken or redirect, and anchors with nothing to jump to
+- missing images, alt text, page descriptions, or social cards
+- script errors
+
+They also use the search, filters, phone menu, theme switch, landscape controls, and copy buttons, and read every page with JavaScript off.
+
+To check a site that is already running, set its address:
+
+```sh
+TEST_URL=https://usamaansari.com pnpm test
+```
+
+## Pixel art
+
+```sh
+pnpm build && pnpm art
+```
+
+Renders still images from the homepage landscape: the night scene behind the footer (`src/assets/scenes/`) and one social card per article (`src/assets/og/`). Run it after publishing an article or changing the landscape, then build again.

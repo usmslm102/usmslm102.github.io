@@ -3,36 +3,93 @@ import { ArrowDown, ArrowUpRight } from '@lucide/astro';
 import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import localFinance from '../assets/projects/local-finance.png';
+
+const layers = [
+  ['Agents', ['10+ in production', 'Built by network engineers']],
+  ['Orchestration', ['Microsoft Agent Framework', 'Multiple models', 'Evaluation pipelines']],
+  ['Capabilities', ['Tools over MCP', 'Operational state', 'Vector memory']],
+  ['Runtime', ['Azure Container Apps', 'Azure AI Foundry', 'Cosmos DB']],
+] as const;
+
+// Plain arithmetic on the platform's daily traffic: requests × (1 − reliability).
+const nines = [
+  { level: '99.9%', failed: 150_000, achieved: false },
+  { level: '99.99%', failed: 15_000, achieved: true },
+  { level: '99.999%', failed: 1_500, achieved: true },
+];
+
+const pipeline = [
+  ['Recognize', 'Works out the bank, account type, and file format.', 'PDF · Savings account'],
+  ['Open', 'Decrypts protected PDFs and extracts the rows, all in memory.', 'POS 40124300 SWIGGY BANGALORE IN'],
+  ['Clean', 'Turns the bank’s raw description into a readable name.', 'Swiggy'],
+  ['Fingerprint', 'Hashes the transaction, so an overlapping statement can’t count it twice.', 'SHA-256'],
+  ['Save', 'Writes it to a SQLite file on your machine.', 'local_finance.db'],
+];
 ---
-<Page title="Selected Work & Case Studies | Usama Ansari" description="A closer look at Usama Ansari's work on an Azure AI agent platform and the local-first LocalFinance app.">
+<Page title="Selected Work & Case Studies | Usama Ansari" description="Case studies by Usama Ansari: an AI agent platform for Azure Networking, a device health API serving 150 million requests a day, and the local-first LocalFinance app.">
   <div class="container work-page">
     <section class="page-intro">
       <span class="eyebrow" data-enter>Selected work</span>
       <h1 class="page-title"><span class="line-reveal"><span>Behind the</span></span> <span class="line-reveal accent"><span style="--order: 1">build.</span></span></h1>
-      <p class="page-lead" data-enter style="--order: 2">A closer look at the problems, choices, and context behind two very different systems.</p>
-      <nav class="case-nav" aria-label="Case studies" data-enter style="--order: 3"><a href="#agent-platform">01 / AI agent platform <ArrowDown class="icon" aria-hidden="true" /></a><a href="#localfinance">02 / LocalFinance <ArrowDown class="icon" aria-hidden="true" /></a></nav>
+      <p class="page-lead" data-enter style="--order: 2">A closer look at the problems, choices, and context behind three very different systems.</p>
+      <nav class="case-nav" aria-label="Case studies" data-enter style="--order: 3"><a href="#agent-platform">01 / AI agent platform <ArrowDown class="icon" aria-hidden="true" /></a><a href="#device-health">02 / Device Health API <ArrowDown class="icon" aria-hidden="true" /></a><a href="#localfinance">03 / LocalFinance <ArrowDown class="icon" aria-hidden="true" /></a></nav>
     </section>
 
     <article class="case-study" id="agent-platform" aria-labelledby="agent-title">
       <header class="case-header" data-reveal><div><span class="eyebrow">01 / Microsoft Azure</span><h2 id="agent-title">A platform for<br /><span class="accent">intelligent agents.</span></h2></div><p>Bringing shared foundations to AI agents used across Azure Networking teams.</p></header>
-      <div class="case-facts" data-reveal><div><span>My role</span><strong>Platform architecture</strong></div><div><span>Scope</span><strong>10+ production agents</strong></div><div><span>Reach</span><strong>52 internal teams</strong></div></div>
+      <div class="case-facts" data-reveal><div><span>My role</span><strong>Core architect</strong></div><div><span>Scope</span><strong>10+ production agents</strong></div><div><span>Reach</span><strong>52 active users</strong></div></div>
       <div class="case-body">
         <div class="case-label">The challenge</div><div><h3>Make the foundations reusable.</h3><p>Teams building agents need more than a model call: they need ways to connect tools, manage context, evaluate behavior, and operate within enterprise security requirements. The Azure Networking AI Agent Platform brings those capabilities together.</p></div>
-        <div class="case-label">The approach</div><div><h3>Shared capabilities, room to evolve.</h3><p>I architected the platform with MCP integration, dynamic memory management, multi-model orchestration, automated evaluation, and enterprise security controls. Azure AI Foundry, Container Apps, and Cosmos DB support the platform, operational state, and vector memory.</p><div class="architecture" aria-label="Platform capabilities"><span>Agent experiences</span><span>Orchestration & evaluation</span><span>Tools, memory & security</span><span>Cloud infrastructure</span></div><p class="diagram-note">A simplified view of the platform’s capabilities.</p></div>
+        <div class="case-label">The approach</div><div><h3>Shared capabilities, room to evolve.</h3><p>I architected the platform on Microsoft Agent Framework with MCP integration, dynamic memory management, multi-model orchestration, automated evaluation, and enterprise security controls. Azure AI Foundry, Container Apps, and Cosmos DB support the platform, operational state, and vector memory.</p>
+          <figure class="diagram" data-reveal>
+            <div class="layers">
+              <ul class="layer-stack">{layers.map(([name, parts]) => <li><strong>{name}</strong><ul>{parts.map(part => <li>{part}</li>)}</ul></li>)}</ul>
+              <p class="layer-rail">Security controls <span aria-hidden="true">·</span> Observability</p>
+            </div>
+            <figcaption>A simplified view of the platform. Security and observability run through every layer.</figcaption>
+          </figure>
+        </div>
+        <div class="case-label">The experience</div><div><h3>Open to people who don’t code all day.</h3><p>The full stack runs locally through Docker Desktop and scripted container orchestration. With less to set up, network engineers with limited coding background could build and deploy agents of their own.</p></div>
         <div class="case-label">The trade-off</div><div><h3>Consistency without losing flexibility.</h3><p>Shared infrastructure can reduce repeated work, but it also has to accommodate different agent needs. The platform combines common capabilities with multi-model orchestration and tool integration so teams can build on a consistent foundation.</p></div>
-        <div class="case-label">The outcome</div><div><h3>Built for real use.</h3><p>The platform supported 10+ production agents across 52 internal teams, with 16,000–20,000 monthly API requests and approximately 712 million tokens per month. These are a snapshot of the scale described in my experience, not live metrics.</p><a href="/about" class="text-link">More about my experience <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
+        <div class="case-label">The outcome</div><div><h3>Built for real use.</h3><p>The platform supported 10+ production agents and 52 active users, with 16,000–20,000 monthly API requests and approximately 712 million tokens per month. These are a snapshot of the scale described in my experience, not live metrics.</p><div class="button-row"><a href="/blog/building-foundations-for-ai-agents/" class="text-link">Read my notes on agent foundations <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div></div>
+      </div>
+    </article>
+
+    <article class="case-study" id="device-health" aria-labelledby="health-title">
+      <header class="case-header" data-reveal><div><span class="eyebrow">02 / Microsoft Azure</span><h2 id="health-title">3 million nodes.<br /><span class="accent">One health API.</span></h2></div><p>A multi-region platform that internal services rely on to monitor the health of Azure infrastructure.</p></header>
+      <div class="case-facts" data-reveal><div><span>My role</span><strong>Design & scaling</strong></div><div><span>Traffic</span><strong>~150 million requests a day</strong></div><div><span>Reliability</span><strong>99.99–99.999%</strong></div></div>
+      <div class="case-body">
+        <div class="case-label">The challenge</div><div><h3>The health check can’t be what fails.</h3><p>When infrastructure misbehaves, health data has to be there. This API handles about 150 million requests a day, roughly 1,700 every second on average, and covers more than 3 million Azure nodes around the world. It has to keep answering through the kind of failures it exists to report.</p></div>
+        <div class="case-label">The approach</div><div><h3>Expect failure, then contain it.</h3><p>I designed the platform to run in multiple regions. Redundancy means no single failure should take it down, isolation keeps a problem in one place from spreading, and proactive monitoring surfaces trouble early.</p></div>
+        <div class="case-label">The scale</div><div><h3>Every extra nine counts.</h3><p>With this much traffic, a very good percentage can still leave a lot of requests unanswered. Each extra nine cuts that number to a tenth. The platform reached 99.99–99.999%.</p>
+          <figure class="diagram" data-reveal>
+            <table class="nines">
+              <caption>Failed requests a day at each level of reliability</caption>
+              <thead class="sr-only"><tr><th scope="col">Reliability</th><th scope="col">Failed requests a day</th></tr></thead>
+              <tbody>{nines.map(({ level, failed, achieved }) => <tr class:list={{ achieved }}><th scope="row">{level}</th><td><i style={`--share:${failed / nines[0].failed}`} aria-hidden="true"></i>{failed.toLocaleString('en-US')}</td></tr>)}</tbody>
+            </table>
+            <figcaption>Arithmetic on 150 million requests a day, not measured failures. The platform’s range is in color.</figcaption>
+          </figure>
+        </div>
+        <div class="case-label">The outcome</div><div><h3>One place to ask.</h3><p>Multiple internal services moved onto one unified health platform. I was also the point of contact for security and compliance across the Device Health services. As above, these figures are a snapshot from my experience, not live metrics.</p><a href="/about/" class="text-link">More about my experience <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
       </div>
     </article>
 
     <article class="case-study" id="localfinance" aria-labelledby="finance-title">
-      <header class="case-header" data-reveal><div><span class="eyebrow">02 / Open source</span><h2 id="finance-title">A clearer picture,<br /><span class="accent">kept local.</span></h2></div><p>Making Indian bank and credit card statements easier to understand on your own machine.</p></header>
-      <div class="finance-image" data-reveal><Image src={localFinance} alt="LocalFinance transactions ledger with spending summaries and account filters" widths={[640, 800, 1200]} sizes="(max-width: 768px) 100vw, 1100px" format="webp" loading="lazy" /></div>
-      <div class="case-facts" data-reveal><div><span>Project</span><strong>Personal finance</strong></div><div><span>Data</span><strong>Local SQLite storage</strong></div><div><span>Stack</span><strong>Go · React · SQLite</strong></div></div>
+      <header class="case-header" data-reveal><div><span class="eyebrow">03 / Open source</span><h2 id="finance-title">A clearer picture,<br /><span class="accent">kept local.</span></h2></div><p>Making Indian bank and credit card statements easier to understand on your own machine.</p></header>
+      <div class="finance-image" data-reveal><Image src={localFinance} alt="LocalFinance cash flow view: money in, money out, and net savings above a chart of spending by category" widths={[640, 800, 1200, 1800]} sizes="(max-width: 768px) 100vw, 1100px" format="webp" loading="lazy" /></div>
+      <div class="case-facts" data-reveal><div><span>Runs on</span><strong>macOS · Windows · Linux</strong></div><div><span>Data</span><strong>Local SQLite storage</strong></div><div><span>Stack</span><strong>Go · React · SQLite</strong></div></div>
       <div class="case-body">
-        <div class="case-label">The challenge</div><div><h3>Statements contain data, not clarity.</h3><p>Bank and credit card statements can be hard to bring together into a useful view of spending. LocalFinance turns imported statements into transactions that can be categorized and explored.</p></div>
-        <div class="case-label">The approach</div><div><h3>Keep the data close.</h3><p>The app uses Go, React, and SQLite, with financial data stored locally. Its workflow is built around importing statements, categorizing transactions, and reviewing spending in one place.</p></div>
+        <div class="case-label">The challenge</div><div><h3>Statements contain data, not clarity.</h3><p>Bank and credit card statements can be hard to bring together into a useful view of spending. Each bank has its own layout, some PDFs are locked with a password, and descriptions are written for machines. LocalFinance turns imported statements into transactions that can be categorized and explored.</p></div>
+        <div class="case-label">The approach</div><div><h3>Keep the data close.</h3><p>The app uses Go, React, and SQLite, with financial data stored locally. Every import goes through the same five steps, and all of them happen on your machine.</p>
+          <figure class="diagram" data-reveal>
+            <ol class="pipeline">{pipeline.map(([name, detail, example]) => <li><strong>{name}</strong><span>{detail}</span><code>{example}</code></li>)}</ol>
+            <figcaption>One transaction, from statement to ledger.</figcaption>
+          </figure>
+        </div>
+        <div class="case-label">The detail</div><div><h3>Import twice, count once.</h3><p>Statement periods overlap, so the same transaction can arrive more than once. LocalFinance recognizes it by its fingerprint and updates the existing record, leaving your categories, notes, and tags as you set them.</p></div>
         <div class="case-label">The trade-off</div><div><h3>Local ownership comes with responsibility.</h3><p>Local storage gives people direct control over where their financial data lives. It also means that protecting and backing up the machine and its data remain important parts of the experience.</p></div>
-        <div class="case-label">Explore</div><div><h3>See it for yourself.</h3><p>LocalFinance is open source. Explore the product and code for the current feature set and implementation details.</p><div class="button-row"><a href="https://usamaansari.com/local-finance/" class="text-link">Visit LocalFinance <ArrowUpRight class="icon arrow" aria-hidden="true" /></a><a href="https://github.com/usmslm102/local-finance" class="text-link">View source <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div></div>
+        <div class="case-label">Explore</div><div><h3>See it for yourself.</h3><p>LocalFinance is open source, and ships as a single file with nothing else to install. It comes with fictional sample statements, so you can try it before importing your own.</p><div class="button-row"><a href="https://usamaansari.com/local-finance/" class="text-link">Visit LocalFinance <ArrowUpRight class="icon arrow" aria-hidden="true" /></a><a href="https://github.com/usmslm102/local-finance" class="text-link">View source <ArrowUpRight class="icon arrow" aria-hidden="true" /></a><a href="/blog/designing-with-local-data/" class="text-link">Read the design notes <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div></div>
       </div>
     </article>
     <div class="work-outro" data-reveal><p>There’s more where that came from.</p><a href="/#projects" class="text-link">Explore all personal projects <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
@@ -40,11 +97,11 @@ import localFinance from '../assets/projects/local-finance.png';
 </Page>
 <style>
   .case-nav { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 2rem; }
-  .case-nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; }
+  .case-nav a { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; font-size: .88rem; }
   .case-nav a:hover { color: var(--accent); }
-  .case-study { padding-block: var(--space-section); border-top: 1px solid var(--border); scroll-margin-top: 6rem; }
+  .case-study { padding-block: var(--space-section); border-top: 1px solid var(--border); /* Its own padding already clears the sticky header. */ scroll-margin-top: -5rem; }
   .case-header { display: grid; grid-template-columns: 1.4fr 1fr; align-items: end; gap: 3rem; }
-  .case-header h2 { font-size: clamp(3rem, 5.5vw, 5.5rem); }
+  .case-header h2 { font-size: clamp(2.75rem, 5.5vw, 5.5rem); }
   .case-header > p { max-width: 38ch; color: var(--text-body); font-size: 1.15rem; }
   .case-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; border-block: 1px solid var(--border); margin-block: 3rem 4rem; padding-block: 1.5rem; }
   .case-facts span, .case-label { display: block; color: var(--text-muted); font-size: .78rem; }
@@ -54,11 +111,42 @@ import localFinance from '../assets/projects/local-finance.png';
   .case-body h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1rem; }
   .case-body p { color: var(--text-body); max-width: 65ch; }
   .case-body .text-link { margin-top: .75rem; }
-  .architecture { display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; margin-top: 2rem; }
-  .architecture span { display: flex; align-items: center; min-height: 86px; padding: 1rem; background: var(--surface-alt); border-radius: var(--radius); font-size: .8rem; font-weight: 500; }
-  .case-body .diagram-note { margin-top: .75rem; font-size: .78rem; color: var(--text-muted); }
   .finance-image { padding: clamp(1.5rem, 5vw, 5rem); margin-top: 3rem; background: var(--accent-soft); border-radius: var(--radius); }
   .finance-image img { width: 100%; border-radius: 6px; }
   .work-outro { border-top: 1px solid var(--border); padding-top: 2rem; color: var(--text-body); }
-  @media (max-width: 768px) { .case-header, .case-body { grid-template-columns: 1fr; gap: 1.5rem; } .case-body > div:not(.case-label) + .case-label { margin-top: 1.5rem; } .case-facts { grid-template-columns: 1fr; gap: 1.25rem; margin-block: 2rem 3rem; } .architecture { grid-template-columns: 1fr 1fr; } }
+
+  .diagram { margin: 2rem 0 0; }
+  .diagram figcaption { margin-top: 1rem; font-size: .8rem; color: var(--text-muted); }
+  .diagram ul, .diagram ol { list-style: none; margin: 0; padding: 0; }
+
+  /* Agent platform: stacked layers, with the concerns that cross all of them on the side. */
+  .layers { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+  .layer-stack { display: grid; gap: .5rem; }
+  .layer-stack > li { display: grid; grid-template-columns: 8.5rem 1fr; align-items: center; gap: 1rem; padding: 1rem 1.25rem; border-radius: var(--radius); background: var(--surface-alt); }
+  .layer-stack strong { font-size: .95rem; font-weight: 600; }
+  .layer-stack ul { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .layer-stack ul li { padding: .3rem .7rem; border-radius: 100px; background: var(--surface-card); color: var(--text-body); font-size: .8rem; }
+  .case-body .layer-rail { display: grid; grid-auto-flow: column; place-content: center; gap: .6rem; padding: 1rem .9rem; border-radius: var(--radius); background: var(--accent); color: var(--on-accent); font-size: .85rem; font-weight: 500; writing-mode: vertical-rl; }
+
+  /* Device Health: a table whose value cells carry their own bar. */
+  .nines { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .nines caption { padding-bottom: .75rem; text-align: left; font-size: .9rem; font-weight: 500; }
+  .nines tbody th { width: 6.5rem; padding: .6rem 0; text-align: left; font-size: .9rem; font-weight: 500; }
+  .nines td { display: flex; align-items: center; gap: .75rem; padding: .6rem 0; font-size: .9rem; color: var(--text-body); }
+  .nines i { width: max(3px, var(--share) * (100% - 5.5rem)); height: 1.4rem; border-radius: 0 4px 4px 0; background: var(--border-dark); }
+  .nines .achieved i { background: var(--accent); }
+
+  /* LocalFinance: one example transaction, followed step by step. */
+  .diagram .pipeline { border-radius: var(--radius); background: var(--surface-alt); padding: 1.75rem; }
+  .pipeline li { position: relative; display: grid; grid-template-columns: 7rem 1fr minmax(0, auto); align-items: baseline; gap: .25rem 1.25rem; padding: 0 0 1.6rem 1.9rem; }
+  .pipeline li:last-child { padding-bottom: 0; }
+  .pipeline li::before { content: ''; position: absolute; left: 0; top: .45rem; width: 10px; height: 10px; background: var(--accent); }
+  .pipeline li:not(:last-child)::after { content: ''; position: absolute; left: 4px; top: calc(.45rem + 14px); bottom: calc(-.45rem + 4px); width: 2px; background: repeating-linear-gradient(var(--border-dark) 0 4px, transparent 4px 8px); }
+  .pipeline strong { font-weight: 600; }
+  .pipeline span { color: var(--text-body); font-size: .9rem; }
+  .pipeline code { justify-self: end; padding: .2rem .55rem; border-radius: 4px; background: var(--surface-card); color: var(--accent); font: 500 .76rem/1.5 var(--font-mono); overflow-wrap: anywhere; }
+
+  @media (max-width: 1024px) { .pipeline li { grid-template-columns: 1fr; } .pipeline code { justify-self: start; margin-top: .25rem; } }
+  @media (max-width: 768px) { .case-header, .case-body { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .case-body > div:not(.case-label) + .case-label { margin-top: 1.5rem; } .case-facts { grid-template-columns: 1fr; gap: 1.25rem; margin-block: 2rem 3rem; } }
+  @media (max-width: 560px) { .layers { grid-template-columns: 1fr; } .layer-stack > li { grid-template-columns: 1fr; gap: .6rem; } .case-body .layer-rail { writing-mode: horizontal-tb; } .diagram .pipeline { padding: 1.25rem; } .nines tbody th { width: 5rem; } }
 </style>

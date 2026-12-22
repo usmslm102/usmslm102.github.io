@@ -1,41 +1,44 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
+import { YEARS_OF_EXPERIENCE } from '../consts';
+import { profileSchema } from '../schema';
+const schema = profileSchema(Astro.site!, new URL(Astro.url.pathname, Astro.site));
 ---
-<Page title="About & Career Timeline | Usama Ansari" description="Meet Usama Ansari, a senior software engineer building distributed systems and AI platforms at Microsoft Azure.">
+<Page type="profile" schema={schema} title="About & Career Timeline | Usama Ansari" description="Meet Usama Ansari, a senior software engineer building distributed systems and AI platforms at Microsoft Azure.">
   <div class="container">
     <section class="page-intro">
       <span class="eyebrow" data-enter>A little about me</span>
       <h1 class="page-title"><span class="line-reveal"><span>A builder,</span></span> <span class="line-reveal accent"><span style="--order: 1">by nature.</span></span></h1>
-      <p class="page-lead" data-enter style="--order: 2">I’m Usama, a senior software engineer with 12+ years of experience turning complex challenges into dependable software.</p>
+      <p class="page-lead" data-enter style="--order: 2">I’m Usama, a senior software engineer with {YEARS_OF_EXPERIENCE}+ years of experience turning complex challenges into dependable software.</p>
     </section>
     <section class="about-statement" data-reveal aria-label="My approach">
       <p>I work at the intersection of distributed systems and AI. At Microsoft Azure, that means building platforms that help teams ship intelligent agents, understand infrastructure health, and operate at planetary scale.</p>
-      <div><p>I’m drawn to the work beneath the surface: the architecture that makes a service resilient, the integration that makes a tool useful, and the small decisions that make software easier to live with.</p><a href="/r" class="text-link">View my résumé <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
+      <div><p>I’m drawn to the work beneath the surface: the architecture that makes a service resilient, the integration that makes a tool useful, and the small decisions that make software easier to live with.</p><a href="/r/" class="text-link">View my résumé <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
     </section>
     <section class="at-a-glance" aria-labelledby="glance-title" data-reveal>
       <div><span class="eyebrow">At a glance</span><h2 id="glance-title">Experience,<br /><span class="accent">in context.</span></h2></div>
       <div class="glance-list">
         <div><span>Focus</span><p>Distributed systems, AI agent platforms & developer tools</p></div>
-        <div><span>Experience</span><p>12+ years in software engineering · Microsoft Azure</p></div>
+        <div><span>Experience</span><p>{YEARS_OF_EXPERIENCE}+ years in software engineering · Microsoft Azure</p></div>
         <div><span>Based in</span><p>Hyderabad, India</p></div>
-        <div><span>Next step</span><p><a href="/r">View or download my résumé <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></p></div>
+        <div><span>Next step</span><p><a href="/r/">View or download my résumé <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></p></div>
       </div>
     </section>
     <section class="career section-space" aria-labelledby="career-title">
       <div class="section-head" data-reveal><h2 id="career-title">The journey<br />so far.</h2></div>
       <div class="career-entry" data-reveal>
-        <div class="career-date"><span>2016 - Present</span><p>Hyderabad, India</p></div>
+        <div class="career-date"><span>2016 – Present</span><p>Hyderabad, India</p></div>
         <article><div class="role-top"><h3>Microsoft</h3><span class="role-current">Current</span></div><p class="role-name">Senior Software Engineer · Azure Networking & Cloud Infrastructure</p><p class="role-intro">Building the platforms behind intelligent agents and reliable cloud infrastructure.</p>
           <div class="role-details">
-            <div><h4>AI agent platforms</h4><p>Architected the Azure Networking AI Agent Platform with MCP integration, dynamic memory management, multi-model orchestration, automated evaluation, and enterprise security controls.</p><p>Built on Azure AI Foundry, Container Apps, and Cosmos DB for operational state and vector memory. Supported 10+ production agents across 52 internal teams, 16K-20K monthly API requests, and approximately 712 million tokens per month.</p></div>
-            <div><h4>Planetary-scale telemetry</h4><p>Designed multi-region Device Health APIs processing 150 million requests daily with 99.99%-99.999% reliability, monitoring more than 3 million Azure physical nodes globally.</p></div>
-            <div><h4>Automation & security</h4><p>Created schema-driven tooling for Net Assist, reducing per-workflow engineering effort by up to one week. Owned security compliance, vulnerability remediation, and threat model reviews as the S360 security point of contact.</p></div>
+            <div><h4>AI agent platforms</h4><p>Architected the Azure Networking AI Agent Platform with MCP integration, dynamic memory management, multi-model orchestration, automated evaluation, and enterprise security controls.</p><p>Built on Azure AI Foundry, Container Apps, and Cosmos DB for operational state and vector memory. Supported 10+ production agents, 52 active users, 16K–20K monthly API requests, and approximately 712 million tokens per month.</p><a class="text-link" href="/work/#agent-platform">Read the case study <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
+            <div><h4>Planetary-scale telemetry</h4><p>Designed multi-region Device Health APIs processing 150 million requests daily with 99.99–99.999% reliability, monitoring more than 3 million Azure nodes globally.</p><a class="text-link" href="/work/#device-health">Read the case study <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
+            <div><h4>Automation & security</h4><p>Created schema-driven tooling for Net Assist, reducing per-workflow engineering effort by up to one week. Owned security compliance, vulnerability remediation, and proactive security reviews as the S360 security point of contact.</p></div>
             <div><h4>Engineering together</h4><p>Led architecture reviews and mentored engineers on scalable, resilient cloud systems as a primary subject-matter expert.</p></div>
           </div>
         </article>
       </div>
-      <div class="career-entry" data-reveal><div class="career-date"><span>Nov 2013 - Apr 2016</span><p>Mumbai, India</p></div><article><h3>Capgemini</h3><p class="role-name">Software Engineer · Enterprise Web Solutions</p><p class="role-intro">Built enterprise web applications for Abbott and SCA using .NET, C#, SQL Server, and Microsoft Azure.</p><p class="role-description">Led delivery from requirements and architecture through unit testing and production support.</p></article></div>
+      <div class="career-entry" data-reveal><div class="career-date"><span>Nov 2013 – Apr 2016</span><p>Mumbai, India</p></div><article><h3>Capgemini</h3><p class="role-name">Software Engineer · Enterprise Web Solutions</p><p class="role-intro">Built enterprise web applications for Abbott and SCA using .NET, C#, SQL Server, and Microsoft Azure.</p><p class="role-description">Contributed across requirements analysis, development, testing, and production support.</p></article></div>
       <div class="career-entry" data-reveal><div class="career-date"><span>July 2013</span><p>Education</p></div><article><h3>Mumbai University</h3><p class="role-name">Bachelor of Science in Information Technology</p><p class="role-description">First Class with Distinction.</p></article></div>
     </section>
     <section class="personal-story" aria-labelledby="personal-title" data-reveal><div><span class="eyebrow">Away from the day job</span><h2 id="personal-title">Curiosity has a<br /><span class="accent">practical side.</span></h2></div><div><p>I enjoy turning the small frictions I encounter into useful software. That curiosity has taken me from making sense of personal finances to understanding the apps on my Mac and sharing local services more easily.</p><p>These projects are a place to explore new tools, make deliberate choices, and share the results with others.</p></div></section>
@@ -68,6 +71,7 @@ import Page from '../layouts/Page.astro';
   .role-details h4 { font-size: 1.25rem; letter-spacing: -.02em; margin-bottom: .7rem; }
   .role-details p { font-size: .9rem; color: var(--text-body); }
   .role-details p + p { margin-top: 1rem; }
+  .role-details .text-link { margin-top: .5rem; font-size: .85rem; }
   .personal-note { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; padding: clamp(2rem, 5vw, 4rem); background: var(--surface-alt); border-radius: var(--radius); align-items: center; }
   .personal-note p { color: var(--text-body); max-width: 42ch; }
   .personal-note .text-link { margin-top: 1rem; }

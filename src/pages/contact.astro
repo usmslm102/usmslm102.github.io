@@ -1,8 +1,8 @@
 ---
-import { ArrowUpRight } from '@lucide/astro';
+import { ArrowUpRight, Copy } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
-import { CONTACT_EMAIL } from '../consts';
-const socials = [['GitHub', '@usmslm102', 'Code, experiments, and things I’m building.', 'https://github.com/usmslm102'], ['LinkedIn', 'Usama Ansari', 'Experience, work, and professional connections.', 'https://www.linkedin.com/in/usamaansari/'], ['X', '@usmslm102', 'Ideas and conversations along the way.', 'https://x.com/usmslm102']];
+import { CONTACT_EMAIL, SOCIAL_LINKS } from '../consts';
+const socials = [['GitHub', '@usmslm102', 'Code, experiments, and things I’m building.', SOCIAL_LINKS.github], ['LinkedIn', 'Usama Ansari', 'Experience, work, and professional connections.', SOCIAL_LINKS.linkedin], ['X', '@usmslm102', 'Ideas and conversations along the way.', SOCIAL_LINKS.x]];
 ---
 <Page title="Contact & Connect | Usama Ansari" description="Get in touch with Usama Ansari to talk about distributed systems, AI platforms, or building something interesting.">
   <div class="container contact-page">
@@ -10,7 +10,7 @@ const socials = [['GitHub', '@usmslm102', 'Code, experiments, and things I’m b
     <section class="email-section" aria-label="Email" data-reveal>
       <span class="email-label">The best way to reach me</span>
       <a class="email-address" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}<ArrowUpRight class="icon arrow" aria-hidden="true" /></a>
-      <div class="email-actions"><button class="button secondary" type="button" data-copy-email data-email={CONTACT_EMAIL}>Copy email address <ArrowUpRight class="icon arrow" aria-hidden="true" /></button><span class="status" data-copy-feedback role="status" aria-live="polite"></span></div>
+      <div class="email-actions"><button class="button secondary" type="button" data-copy-email data-email={CONTACT_EMAIL}>Copy email address <Copy class="icon" aria-hidden="true" /></button><span class="status" data-copy-feedback role="status" aria-live="polite"></span></div>
     </section>
     <section class="social-section" aria-labelledby="social-title"><h2 id="social-title" data-reveal>Elsewhere<br />on the internet.</h2><div class="social-list">{socials.map(([name, handle, description, href]) => <a class="social-row" href={href} target="_blank" rel="noreferrer" data-reveal><div><h3>{name}</h3><p>{description}</p></div><span class="social-handle">{handle}</span><ArrowUpRight class="icon arrow" aria-hidden="true" /></a>)}</div></section>
   </div>

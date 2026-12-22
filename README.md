@@ -1,62 +1,44 @@
-# Astro Starter Kit: Blog
+# usamaansari.com
+
+Source for [usamaansari.com](https://usamaansari.com): selected work, writing, and a pixel-art landscape drawn on one canvas. Built with [Astro](https://astro.build), plain CSS, and a little TypeScript.
+
+## Run it
+
+You need Node 22.23.4 or newer and pnpm 10.
 
 ```sh
-pnpm create astro@latest -- --template blog
+pnpm install
+pnpm dev       # http://localhost:4321
+pnpm build     # writes dist/
+pnpm preview   # serves dist/
+pnpm test      # browser checks on dist/
+pnpm art       # re-renders the social cards
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The last two are described in [scripts/README.md](scripts/README.md). Pushing to `master` deploys to GitHub Pages.
 
-Features:
+## Where to change things
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+| To change | Edit |
+| --- | --- |
+| Email, social links, résumé file, navigation | `src/consts.ts` |
+| Case studies | `src/pages/work.astro` |
+| Projects on the homepage | `src/components/PersonalProjects.astro` |
+| Experience and skills | `src/pages/about.astro`, `src/pages/r.astro` |
+| Colors, type, and spacing | `src/styles/global.css` |
+| The landscape | `src/scripts/landscape.ts` |
 
-## 🚀 Project Structure
+## Write an article
 
-Inside of your Astro project, you'll see the following folders and files:
+Add a Markdown file to `src/content/blog/`. The file name becomes its address.
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```md
+---
+title: "Building foundations for AI agents"
+description: "Shown under the title, in search results, and in link previews."
+pubDate: "2026-10-27"
+category: "AI platforms"
+---
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Each category becomes a filter on the writing page. To give the article its own social card, run `pnpm build && pnpm art` and commit the new image. Until then it uses the default card.

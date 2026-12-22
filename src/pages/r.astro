@@ -1,13 +1,24 @@
 ---
 import { ArrowUpRight, Download } from '@lucide/astro';
 import Page from '../layouts/Page.astro';
-const PDF_URL = '/Resumes_Usama_12yrs.pdf';
+import { RESUME_PDF, YEARS_OF_EXPERIENCE } from '../consts';
+// The skills section of the PDF, readable without opening it.
+const skills = [
+  ['Languages', ['C#', 'TypeScript', 'JavaScript', 'Python']],
+  ['Frameworks', ['.NET Core', 'ASP.NET Core', 'React', 'Angular', 'Node.js']],
+  ['Cloud & AI', ['Microsoft Azure', 'Azure AI Foundry', 'Azure OpenAI', 'Container Apps', 'AKS', 'Service Fabric', 'Cosmos DB', 'Service Bus', 'Event Hub', 'Key Vault', 'Data Factory', 'Databricks']],
+  ['Infrastructure', ['Docker', 'Kubernetes', 'Terraform', 'CI/CD', 'Git', 'EV2']],
+  ['Architecture', ['Distributed systems', 'Microservices', 'AI agents (MCP)', 'Multi-model orchestration', 'Observability', 'High availability', 'Multi-region deployment', 'Real-time streaming', 'Secure platform engineering']],
+] as const;
 ---
-<Page title="Resume & Curriculum Vitae | Usama Ansari" description="Usama Ansari's experience in distributed systems, AI platforms, and Microsoft Azure. View or download the full résumé.">
+<Page title="Résumé & Curriculum Vitae | Usama Ansari" description="Usama Ansari's experience in distributed systems, AI platforms, and Microsoft Azure. View or download the full résumé.">
   <div class="container">
-    <section class="page-intro"><span class="eyebrow" data-enter>The experience behind the work</span><h1 class="page-title"><span class="line-reveal"><span>A little context.</span></span> <span class="line-reveal accent"><span style="--order: 1">A lot of building.</span></span></h1><p class="page-lead" data-enter style="--order: 2">12+ years in cloud architecture, AI agent platforms, and high-throughput systems. Here’s the full picture.</p><div class="button-row" data-enter style="--order: 3"><a href={PDF_URL} download class="button" data-resume-download>Download PDF résumé <Download class="icon" aria-hidden="true" /></a><a class="text-link" href={PDF_URL} target="_blank" rel="noreferrer">Open in a new tab <ArrowUpRight class="icon arrow" aria-hidden="true" /></a><span class="status" data-download-feedback role="status"></span></div></section>
-    <section class="resume-viewer" aria-label="Resume PDF preview" data-reveal><div class="viewer-toolbar"><span>Usama Ansari</span><span>Curriculum vitae · PDF</span></div><object data={`${PDF_URL}#view=FitH&navpanes=0`} type="application/pdf" title="Usama Ansari's résumé" class="pdf-frame"><div class="pdf-fallback"><h2>Take the full story with you.</h2><p>Your browser can open the résumé as a separate PDF.</p><a href={PDF_URL} target="_blank" rel="noreferrer" class="button">Open résumé PDF <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div></object></section>
-    <p class="resume-note">Prefer a quick overview? <a href="/about">Explore my career timeline <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></p>
+    <section class="page-intro"><span class="eyebrow" data-enter>The experience behind the work</span><h1 class="page-title"><span class="line-reveal"><span>A little context.</span></span> <span class="line-reveal accent"><span style="--order: 1">A lot of building.</span></span></h1><p class="page-lead" data-enter style="--order: 2">{YEARS_OF_EXPERIENCE}+ years in cloud architecture, AI agent platforms, and high-throughput systems. Here’s the full picture.</p><div class="button-row" data-enter style="--order: 3"><a href={RESUME_PDF} download class="button" data-resume-download data-astro-prefetch="false">Download PDF résumé <Download class="icon" aria-hidden="true" /></a><a class="text-link" href={RESUME_PDF} target="_blank" rel="noreferrer" data-astro-prefetch="false">Open in a new tab <ArrowUpRight class="icon arrow" aria-hidden="true" /></a><span class="status" data-download-feedback role="status"></span></div></section>
+    <section class="skills" aria-labelledby="skills-title">
+      <div data-reveal><h2 id="skills-title">What I<br />work with.</h2><p>For the roles, dates, and results behind it, see <a href="/about/">my career timeline</a>.</p></div>
+      <dl data-reveal>{skills.map(([area, items]) => <div><dt>{area}</dt><dd><ul>{items.map(item => <li>{item}</li>)}</ul></dd></div>)}</dl>
+    </section>
+    <section class="resume-viewer" aria-label="Résumé PDF preview" data-reveal><div class="viewer-toolbar"><span>Usama Ansari</span><span>Curriculum vitae · PDF</span></div><object data={`${RESUME_PDF}#view=FitH&navpanes=0`} type="application/pdf" title="Usama Ansari's résumé" class="pdf-frame"><div class="pdf-fallback"><h2>Take the full story with you.</h2><p>Your browser can open the résumé as a separate PDF.</p><a href={RESUME_PDF} target="_blank" rel="noreferrer" class="button">Open résumé PDF <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div></object></section>
   </div>
 </Page>
 <script>
@@ -15,6 +26,18 @@ const PDF_URL = '/Resumes_Usama_12yrs.pdf';
 </script>
 <style>
   .page-title { max-width: 18ch; font-size: clamp(3rem, 7.5vw, 7rem); }
+  .skills { display: grid; grid-template-columns: 1fr 1.7fr; gap: 3rem 4rem; padding-block: 4rem var(--space-section); border-top: 1px solid var(--border); }
+  .skills h2 { font-size: clamp(2.5rem, 4vw, 3.5rem); }
+  .skills p { max-width: 30ch; margin-top: 1.5rem; color: var(--text-body); }
+  .skills a { color: var(--accent); text-decoration: underline; }
+  .skills dl { margin: 0; }
+  .skills dl > div { display: grid; grid-template-columns: 9rem 1fr; gap: .75rem 1.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--border); }
+  .skills dl > div:first-child { padding-top: 0; }
+  .skills dl > div:last-child { border-bottom: 0; }
+  .skills dt { padding-top: .3rem; font-weight: 500; }
+  .skills dd { margin: 0; }
+  .skills ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  .skills li { padding: .3rem .8rem; border-radius: 100px; background: var(--surface-alt); color: var(--text-body); font-size: .88rem; }
   .resume-viewer { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface-alt); }
   .viewer-toolbar { display: flex; justify-content: space-between; gap: 1rem; padding: 1.25rem 1.5rem; font-size: .8rem; border-bottom: 1px solid var(--border); }
   .viewer-toolbar span:last-child { color: var(--text-muted); }
@@ -22,7 +45,7 @@ const PDF_URL = '/Resumes_Usama_12yrs.pdf';
   .pdf-fallback { padding: 4rem 2rem; }
   .pdf-fallback h2 { font-size: 2rem; }
   .pdf-fallback p { margin-block: 1rem 1.5rem; color: var(--text-body); }
-  .resume-note { text-align: center; margin-top: 1.5rem; color: var(--text-muted); font-size: .85rem; }
-  .resume-note a { color: var(--accent); display: inline-block; padding-block: .5rem; }
-  @media (max-width: 640px) { .pdf-frame { height: 640px; } .viewer-toolbar { font-size: .7rem; padding: 1rem; } }
+  @media (max-width: 768px) { .skills { grid-template-columns: minmax(0, 1fr); } .skills dl > div { grid-template-columns: minmax(0, 1fr); } }
+  /* Phone browsers show one page of an embedded PDF, or none. The buttons above open the real one. */
+  @media (max-width: 640px) { .skills { padding-bottom: 0; } .resume-viewer { display: none; } }
 </style>

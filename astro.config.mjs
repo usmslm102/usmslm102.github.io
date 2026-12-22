@@ -8,4 +8,6 @@ import { defineConfig } from 'astro/config';
 export default defineConfig({
 	site: 'https://usamaansari.com',
 	integrations: [mdx(), sitemap()],
+	// Fetch a page when its link is hovered or focused, so opening it feels instant.
+	prefetch: { prefetchAll: true },
 });

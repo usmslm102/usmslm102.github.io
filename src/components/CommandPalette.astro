@@ -1,13 +1,15 @@
 ---
 import { ArrowUpRight } from '@lucide/astro';
 import { getCollection } from 'astro:content';
-import { CONTACT_EMAIL } from '../consts';
+import { CONTACT_EMAIL, RESUME_PDF } from '../consts';
+// [link, name, extra words to match]
 const pages = [
-  ['/', 'Home', 'index'], ['/#projects', 'Personal projects', 'open source localfinance apporigins'],
-  ['/work', 'Case studies', 'work azure ai agents localfinance architecture'], ['/blog', 'Blog', 'writing articles'], ['/uses', 'Uses', 'setup hardware tools'],
-  ['/about', 'About', 'career microsoft'], ['/r', 'Resume', 'cv pdf'], ['/contact', 'Contact', 'email connect'],
+  ['/', 'Home', 'index'], ['/#projects', 'Personal projects', 'open source localfinance apporigins tunnelbar'],
+  ['/work/', 'Case studies', 'work azure ai agents device health localfinance architecture'], ['/about/', 'About', 'career microsoft experience'],
+  ['/blog/', 'Writing', 'blog articles posts notes'], ['/uses/', 'Uses', 'setup hardware tools'],
+  ['/r/', 'Résumé', 'resume cv pdf skills'], ['/contact/', 'Contact', 'email connect'],
 ];
-const posts = await getCollection('blog');
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 ---
 <dialog id="command-palette" aria-label="Quick search">
   <div class="cmd-head"><label for="cmd-input" class="sr-only">Search pages, articles, and actions</label><input id="cmd-input" type="search" placeholder="Where would you like to go?" autocomplete="off" role="combobox" aria-expanded="true" aria-controls="cmd-results" aria-autocomplete="list" /><button type="button" class="cmd-close" aria-label="Close search">Esc</button></div>
@@ -17,7 +19,7 @@ const posts = await getCollection('blog');
     <div class="cmd-group" role="group" aria-label="Actions"><span class="cmd-group-title" aria-hidden="true">Quick actions</span>
       <button type="button" id="cmd-copy-email" class="cmd-item" role="option" aria-selected="false" data-keyword="copy email contact" data-email={CONTACT_EMAIL}><span>Copy email address</span><span id="cmd-email-badge" class="cmd-item-meta">Copy</span></button>
       <button type="button" id="cmd-toggle-sound" class="cmd-item" role="option" aria-selected="false" data-keyword="sound audio effects mute"><span>Sound effects</span><span id="cmd-sound-badge" class="cmd-item-meta">Off</span></button>
-      <a href="/Resumes_Usama_12yrs.pdf" download id="cmd-resume" class="cmd-item" role="option" aria-selected="false" data-keyword="download resume cv pdf"><span>Download résumé</span><span class="cmd-item-meta">PDF</span></a>
+      <a href={RESUME_PDF} download data-astro-prefetch="false" id="cmd-resume" class="cmd-item" role="option" aria-selected="false" data-keyword="download resume cv pdf"><span>Download résumé</span><span class="cmd-item-meta">PDF</span></a>
     </div>
   </div>
   <p class="cmd-empty" hidden>No matches. Try “blog”, “setup”, or “email”.</p>

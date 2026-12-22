@@ -5,9 +5,15 @@ import Page from '../layouts/Page.astro';
 import Landscape from '../components/Landscape.astro';
 import PersonalProjects from '../components/PersonalProjects.astro';
 import FormattedDate from '../components/FormattedDate.astro';
+import { homeSchema } from '../schema';
+const practice = [
+  { title: 'Intelligent platforms', text: 'AI agents, MCP tooling, and multi-model orchestration. 10+ agents in production on one shared foundation.', href: '/work/#agent-platform' },
+  { title: 'Systems at scale', text: 'High-availability APIs processing 150 million requests daily across more than 3 million Azure nodes.', href: '/work/#device-health' },
+  { title: 'Software with care', text: 'Practical tools with a little extra attention to the details that matter. LocalFinance keeps financial data on your own machine.', href: '/work/#localfinance' },
+];
 const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 3);
 ---
-<Page title="Usama Ansari | Distributed Systems & AI Platform Architect" description="I'm Usama, a senior software engineer at Microsoft. I build distributed systems, AI agent platforms, and thoughtful open-source tools.">
+<Page night schema={homeSchema(Astro.site!)} title="Usama Ansari | Distributed Systems & AI Platform Architect" description="I'm Usama, a senior software engineer at Microsoft. I build distributed systems, AI agent platforms, and thoughtful open-source tools.">
   <Landscape />
   <div class="container">
     <PersonalProjects />
@@ -16,19 +22,17 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
         <span class="eyebrow">The bigger picture</span>
         <h2 id="practice-title">Complexity is inevitable.<br /><span class="accent">Clarity is a choice.</span></h2>
         <p>From planetary-scale telemetry to tools on your desktop, I care about the same things: thoughtful architecture, reliable foundations, and the people using them.</p>
-        <a class="text-link" href="/about">My experience & approach <ArrowUpRight class="icon arrow" aria-hidden="true" /></a>
+        <div class="button-row"><a class="text-link" href="/work/">Read the case studies <ArrowUpRight class="icon arrow" aria-hidden="true" /></a><a class="text-link" href="/about/">My experience & approach <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
       </div>
       <div class="practice-list">
-        <article data-reveal><span class="practice-index">01</span><div><h3>Intelligent platforms</h3><p>AI agents, MCP tooling, and multi-model orchestration. Designed to work together, built for the real world.</p></div></article>
-        <article data-reveal><span class="practice-index">02</span><div><h3>Systems at scale</h3><p>High-availability APIs processing 150 million requests daily across more than 3 million Azure nodes.</p></div></article>
-        <article data-reveal><span class="practice-index">03</span><div><h3>Software with care</h3><p>Secure integrations, practical developer tools, and a little extra attention to the details that matter.</p></div></article>
+        {practice.map(({ title, text, href }, i) => <a class="practice-row" href={href} data-reveal><span class="practice-index">0{i + 1}</span><div><h3>{title}</h3><p>{text}</p></div><ArrowUpRight class="icon practice-arrow arrow" aria-hidden="true" /></a>)}
       </div>
     </section>
     <section class="writing-section section-space" id="writing" aria-labelledby="writing-title">
-      <div class="section-head" data-reveal><h2 id="writing-title">Notes from<br />the build.</h2><a href="/blog" class="text-link">All writing <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
+      <div class="section-head" data-reveal><h2 id="writing-title">Notes from<br />the build.</h2><a href="/blog/" class="text-link">All writing <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
       <div class="writing-list">{posts.map((post, index) => <a href={`/blog/${post.id}/`} class="writing-row" data-reveal><span class="writing-number">0{index + 1}</span><div><span class="writing-date"><FormattedDate date={post.data.pubDate} /></span><h3>{post.data.title}</h3></div><ArrowUpRight class="icon writing-arrow arrow" aria-hidden="true" /></a>)}</div>
     </section>
-    <a href="/uses" class="workbench-link" data-reveal>
+    <a href="/uses/" class="workbench-link" data-reveal>
       <div><span class="eyebrow">Behind the work</span><h2>Good tools.<br />Better headspace.</h2><p>The hardware, software, and small preferences that keep me building.</p><span class="text-link">Explore my setup <ArrowUpRight class="icon arrow" aria-hidden="true" /></span></div>
       <div class="key-composition" aria-hidden="true"><span class="key key-command"><Command class="icon" aria-hidden="true" /></span><span class="key key-k">K</span><span class="key key-arrow"><ArrowUpRight class="icon" aria-hidden="true" /></span></div>
     </a>
@@ -38,9 +42,12 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
   .practice-section { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(3rem, 8vw, 8rem); border-bottom: 1px solid var(--border); }
   .practice-statement h2 { font-size: clamp(2.5rem, 4.2vw, 4rem); max-width: 18ch; }
   .practice-statement > p { color: var(--text-body); margin-block: 2rem 1rem; max-width: 43ch; }
-  .practice-list article { display: flex; gap: 1.5rem; padding-block: 2rem; border-bottom: 1px solid var(--border); }
-  .practice-list article:first-child { padding-top: 0; }
-  .practice-list article:last-child { border-bottom: 0; padding-bottom: 0; }
+  .practice-row { display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem; padding-block: 2rem; border-bottom: 1px solid var(--border); }
+  .practice-row:first-child { padding-top: 0; }
+  .practice-row:last-child { border-bottom: 0; padding-bottom: 0; }
+  .practice-row h3 { transition: color 200ms; }
+  .practice-row:hover h3 { color: var(--accent); }
+  .practice-arrow { font-size: 1.5rem; margin-top: .3rem; color: var(--accent); }
   .practice-index { color: var(--accent); font-size: .75rem; padding-top: .45rem; }
   .practice-list h3 { font-size: 1.75rem; margin-bottom: .75rem; }
   .practice-list p { color: var(--text-body); font-size: .9rem; }
@@ -63,7 +70,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueO
   @media (max-width: 1024px) { .key-composition { transform: rotate(-14deg) scale(.8); transform-origin: center; } }
   @media (max-width: 768px) {
     .practice-section { grid-template-columns: 1fr; gap: 3rem; }
-    .workbench-link { grid-template-columns: 1fr; gap: 0; }
+    .workbench-link { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .key-composition { width: 340px; max-width: 100%; margin-inline: auto; transform: rotate(-14deg) scale(.85); }
   }
   @media (max-width: 380px) { .writing-row { grid-template-columns: 1fr 32px; gap: 1rem; } .writing-number { display: none; } .key-composition { transform: rotate(-14deg) scale(.7); transform-origin: left center; } }

@@ -603,25 +603,33 @@ function note(frequency: number, length: number) {
   o.start();
   o.stop(now + length);
 }
+function playStep() {
+  const root = [146.83, 110, 130.81][scene];
+  note(root * [1, 1.5, 2, 2.5, 1.5, 2, 3, 2.5, 4, 3, 2.5, 2][step % 12], 4);
+  if (step % 4 === 0) note(root / 2, 6);
+  step++;
+}
+function setMusic(on: boolean) {
+  clearInterval(timer);
+  if (!on) {
+    ac?.suspend();
+    return;
+  }
+  ac ??= new AudioContext();
+  ac.resume();
+  playStep();
+  timer = window.setInterval(playStep, 850);
+}
 audio.onclick = () => {
   const on = audio.getAttribute('aria-pressed') !== 'true';
   audio.setAttribute('aria-pressed', String(on));
   audio.querySelector('.sound-label')!.textContent = on
     ? 'Sound on'
     : 'Sound off';
-  if (!on) {
-    clearInterval(timer);
-    ac?.suspend();
-    return;
-  }
-  ac ??= new AudioContext();
-  ac.resume();
-  function play() {
-    const root = [146.83, 110, 130.81][scene];
-    note(root * [1, 1.5, 2, 2.5, 1.5, 2, 3, 2.5, 4, 3, 2.5, 2][step % 12], 4);
-    if (step % 4 === 0) note(root / 2, 6);
-    step++;
-  }
-  play();
-  timer = window.setInterval(play, 850);
+  setMusic(on);
 };
+// Background tabs slow their timers down, which would turn the melody into stray notes.
+document.addEventListener('visibilitychange', () => {
+  if (audio.getAttribute('aria-pressed') === 'true')
+    setMusic(!document.hidden);
+});

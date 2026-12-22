@@ -5,6 +5,9 @@ import localFinance from '../assets/projects/local-finance.png';
 import appOrigins from '../assets/projects/app-origins.png';
 import tunnelbar from '../assets/projects/tunnelbar.png';
 
+// App windows run off the edge of their tile, except on tablets, where the whole window fits.
+const WINDOW_SIZES = '(max-width: 640px) calc(190vw - 122px), (max-width: 950px) calc(100vw - 112px), (max-width: 1400px) 51vw, 720px';
+
 const projects = [
   {
     name: 'LocalFinance',
@@ -12,9 +15,10 @@ const projects = [
     headline: 'Your money. Your machine.',
     description: 'Turn Indian bank and credit card statements into a clear picture of your spending. Import, categorize, and explore your finances with your data stored locally in SQLite.',
     context: 'Built around a practical need: understand spending without handing financial data to a hosted service.',
-    features: ['Offline finance analysis', 'Bank statement imports', 'Go · React · SQLite'],
+    stack: 'Go · React · SQLite',
     image: localFinance,
-    alt: 'LocalFinance transactions ledger with spending summaries, account filters, and categorized bank transactions.',
+    sizes: WINDOW_SIZES,
+    alt: 'LocalFinance cash flow view: money in, money out, and net savings above a chart of spending by category.',
     site: 'https://usamaansari.com/local-finance/',
     repo: 'https://github.com/usmslm102/local-finance',
     tone: 'finance',
@@ -25,8 +29,9 @@ const projects = [
     headline: 'Know what’s on your Mac.',
     description: 'A native macOS utility that traces installed apps and CLI tools back to their source. See versions, disk usage, signing status, and duplicate installs in one place.',
     context: 'A single view for a Mac setup that can otherwise be scattered across several installation sources.',
-    features: ['Homebrew · App Store · Manual', 'Duplicate & signing checks', 'Swift · SwiftUI'],
+    stack: 'Swift · SwiftUI',
     image: appOrigins,
+    sizes: WINDOW_SIZES,
     alt: 'AppOrigins showing installed Mac apps and CLI tools, their installation sources, signing status, sizes, and app details.',
     site: 'https://usamaansari.com/mac-app-origins/',
     repo: 'https://github.com/usmslm102/mac-app-origins',
@@ -38,8 +43,9 @@ const projects = [
     headline: 'Localhost, a little further.',
     description: 'Share a local service through an email-protected link from your Mac’s menu bar. Create temporary Cloudflare tunnels without an account, reuse recent shares, and stop sharing when you’re done.',
     context: 'A focused menu bar workflow for sharing a local service while keeping access email-protected.',
-    features: ['Email-protected links', 'No account needed', 'Swift · SwiftUI · AppKit'],
+    stack: 'Swift · SwiftUI · AppKit',
     image: tunnelbar,
+    sizes: '(max-width: 640px) calc(100vw - 88px), (max-width: 950px) 50vw, (max-width: 1400px) 26vw, 350px',
     alt: 'TunnelBar macOS menu bar app showing a local port, email protection, a Create protected link button, and recent shares.',
     site: 'https://usamaansari.com/tunnelbar/',
     repo: 'https://github.com/usmslm102/tunnelbar',
@@ -55,7 +61,7 @@ const projects = [
   <div class="project-list">
     {projects.map((project) => <article class={`project project-${project.tone}`} data-reveal aria-labelledby={`project-${project.tone}`}>
       <a class="project-preview" href={project.site} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`}>
-        <Image src={project.image} alt={project.alt} widths={[400, 640, 800, 1200]} sizes="(max-width: 640px) calc(100vw - 88px), (max-width: 950px) calc(100vw - 112px), (max-width: 1400px) 30vw, 400px" format="webp" quality={85} loading="lazy" />
+        <Image src={project.image} alt={project.alt} widths={[400, 720, 1000, 1440]} sizes={project.sizes} format="webp" quality={85} loading="lazy" />
       </a>
       <div class="project-meta"><span>{project.category}</span><span>Open source</span></div>
       <div class="project-title"><h3 id={`project-${project.tone}`}>{project.name}</h3><a class="project-visit" href={project.site} target="_blank" rel="noreferrer" aria-label={`Visit ${project.name}`}><ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
@@ -63,7 +69,7 @@ const projects = [
       <p class="project-description">{project.description}</p>
       <p class="project-context">{project.context}</p>
       {project.tone === 'finance' && <a class="text-link project-story" href="/work/#localfinance">Explore the case study <ArrowUpRight class="icon arrow" aria-hidden="true" /></a>}
-      <div class="project-bottom"><span>{project.features[2]}</span><a href={project.repo} target="_blank" rel="noreferrer">View source <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
+      <div class="project-bottom"><span>{project.stack}</span><a href={project.repo} target="_blank" rel="noreferrer">View source <ArrowUpRight class="icon arrow" aria-hidden="true" /></a></div>
     </article>)}
   </div>
 </section>
@@ -77,11 +83,11 @@ const projects = [
   .project .project-bottom {margin-top:auto;}
   .project-context,.project-story {margin-bottom:1.25rem;}
   .project-finance .project-context {margin-bottom:0;}
-  .project-preview { display: flex; align-items: center; justify-content: center; aspect-ratio: 1.22; background: var(--accent-soft); border-radius: var(--radius); padding: 2rem; overflow: hidden; }
+  .project-preview { aspect-ratio: 1.22; background: var(--accent-soft); border-radius: var(--radius); padding: 2rem 0 0 2rem; overflow: hidden; }
   .project-origins .project-preview { background: var(--surface-alt); }
-  .project-tunnelbar .project-preview { background: #29372b; }
-  .project-tunnelbar .project-preview img { width: auto; height: 100%; max-width: 100%; object-fit: contain; }
-  .project-preview img { width: 100%; border-radius: 6px; box-shadow: 0 18px 38px #15204420; transition: transform 650ms var(--ease-out); }
+  .project-tunnelbar .project-preview { background: #29372b; padding-right: 2rem; }
+  .project-preview img { width: 190%; max-width: none; border-radius: 8px; box-shadow: 0 0 0 1px #ffffff1f, 0 18px 38px #15204420; transition: transform 650ms var(--ease-out); }
+  .project-tunnelbar .project-preview img { width: 100%; }
   .project-preview:hover img { transform: scale(1.04) rotate(-1deg); }
   .project-meta { display: flex; justify-content: space-between; gap: 1rem; margin-top: 1.5rem; font-size: .72rem; color: var(--text-muted); }
   .project-title { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: .65rem; }
@@ -94,5 +100,10 @@ const projects = [
   .project-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--border); font-size: .72rem; color: var(--text-muted); }
   .project-bottom a { min-height: 44px; display: inline-flex; align-items: center; color: var(--text); }
   .project-bottom a:hover { color: var(--accent); }
-  @media (max-width: 950px) { .project-list { grid-template-columns: 1fr; gap: 3.5rem; } .project-origins { margin-top: 0; } .project-preview, .project-origins .project-preview { aspect-ratio: 1.25; padding: 1.5rem; } }
+  @media (max-width: 950px) { .project-list { grid-template-columns: 1fr; gap: 3.5rem; } .project-origins { margin-top: 0; } .project-preview { padding: 1.5rem 0 0 1.5rem; } .project-tunnelbar .project-preview { padding-right: 1.5rem; } }
+  @media (min-width: 641px) and (max-width: 950px) {
+    .project .project-preview { display: flex; align-items: center; justify-content: center; aspect-ratio: 1.25; padding: 1.5rem; }
+    .project .project-preview img { width: 100%; }
+    .project-tunnelbar .project-preview img { width: auto; height: 100%; }
+  }
 </style>
